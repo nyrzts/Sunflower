@@ -15,3 +15,42 @@ h1{font:500 clamp(38px,7vw,64px)/1.12 "Playfair Display",serif;letter-spacing:-1
 footer{text-align:center;margin:45px 0 0;color:#91a8b9;font-size:11px;letter-spacing:1px}footer span{margin:0 3px}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}@keyframes rise{from{transform:translateY(25px);opacity:0}to{transform:translateY(-15px);opacity:1}}@keyframes openFlap{to{transform:rotateX(180deg)}}
 @media(max-width:650px){.topbar{padding:19px 4px}.shell{width:min(100% - 28px,880px);margin-top:5px}.progress{margin-bottom:30px}.note-grid{grid-template-columns:1fr;gap:10px;margin-top:25px}.note-card,.note-card:nth-child(2),.note-card:nth-child(3){min-height:110px;margin:0;transform:none;padding:17px 20px}.note-card p{margin:9px 0 4px;font-size:20px}.actions.split{gap:8px}.actions.split button{padding:13px 15px;font-size:11px}.pass-row{flex-direction:column}.pass-row .primary{width:100%}.journal{padding:25px 25px 25px 38px}.chapter-count{font-size:9px}.brand{font-size:16px}}
+
+
+/* Chapter-by-chapter slide layout */
+.shell{
+  width:min(1040px,calc(100% - 40px));
+  min-height:calc(100svh - 112px);
+  display:flex;
+  flex-direction:column;
+}
+.progress{width:100%;}
+.chapter{
+  flex:1;
+  min-height:clamp(560px,calc(100svh - 205px),820px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:stretch;
+  padding:clamp(24px,5vh,58px) 0;
+  will-change:opacity,transform;
+}
+.chapter[hidden]{display:none!important}
+.chapter.slide-in-next{animation:slideFromRight .48s cubic-bezier(.2,.7,.2,1) both}
+.chapter.slide-in-prev{animation:slideFromLeft .48s cubic-bezier(.2,.7,.2,1) both}
+.chapter .eyebrow,.chapter h1,.chapter>.intro,.chapter>.hero-flower,.chapter>.note-grid,.chapter>.small-hint,.chapter>.actions{flex-shrink:0}
+.note-grid{width:100%;}
+.journal{width:100%;}
+footer{padding-bottom:12px}
+@keyframes slideFromRight{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideFromLeft{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:650px){
+  .shell{width:calc(100% - 28px);min-height:calc(100svh - 92px)}
+  .chapter{min-height:calc(100svh - 170px);padding:22px 0 30px}
+  .note-grid{grid-template-columns:1fr}
+  .note-card,.note-card:nth-child(2),.note-card:nth-child(3){min-height:100px}
+}
+@media(prefers-reduced-motion:reduce){
+  .chapter.slide-in-next,.chapter.slide-in-prev{animation:none}
+  .progress-fill,.primary,.secondary{transition:none}
+}

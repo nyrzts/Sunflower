@@ -22,12 +22,19 @@ const chapterCount = document.getElementById("chapterCount");
 const progressFill = document.getElementById("progressFill");
 
 function showChapter(number) {
-  if (number < 1 || number > 3 || number > currentChapter + 1) return;
+  if (number < 1 || number > 3 || number > currentChapter + 1 || number === currentChapter) return;
+  const direction = number > currentChapter ? "next" : "prev";
   currentChapter = number;
   document.querySelectorAll(".chapter").forEach((section, index) => {
     const active = index + 1 === number;
     section.hidden = !active;
     section.classList.toggle("active", active);
+    section.classList.remove("slide-in-next", "slide-in-prev");
+    if (active) {
+      // Restart the entrance animation whenever the reader changes chapters.
+      void section.offsetWidth;
+      section.classList.add(direction === "next" ? "slide-in-next" : "slide-in-prev");
+    }
   });
   chapterCount.innerHTML = `CHAPTER 0${number} <i></i> 03`;
   progressFill.style.width = `${number / 3 * 100}%`;
