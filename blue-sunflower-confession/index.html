@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dceeff">
+  <meta name="description" content="A little story, written just for you.">
+  <title>A Little Something for You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="sky-glow"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="A little something for you"><span>✿</span> a little something</a>
+    <div class="chapter-count" id="chapterCount">CHAPTER 01 <i></i> 03</div>
+  </header>
+
+  <main class="shell">
+    <div class="progress" aria-label="Reading progress">
+      <span class="progress-fill" id="progressFill"></span>
+    </div>
+
+    <section class="chapter active" id="chapter1" aria-labelledby="title1">
+      <div class="eyebrow"><span>✦</span> A STORY IN THREE CHAPTERS <span>✦</span></div>
+      <div class="hero-flower" aria-hidden="true">🌻</div>
+      <h1 id="title1">The little things<br><em>I admire about you.</em></h1>
+      <p class="intro">Some things are easier to write than to say out loud.<br>So, I put a few of them here.</p>
+      <div class="note-grid" id="reasons">
+        <article class="note-card"><span class="note-number">01</span><p>[Write your first reason here.]</p><span class="tiny-flower">✿</span></article>
+        <article class="note-card"><span class="note-number">02</span><p>[Write your second reason here.]</p><span class="tiny-flower">✿</span></article>
+        <article class="note-card"><span class="note-number">03</span><p>[Write your third reason here.]</p><span class="tiny-flower">✿</span></article>
+      </div>
+      <p class="small-hint">Replace these little notes with your own words in <code>script.js</code>.</p>
+      <div class="actions"><button class="primary" data-next="2">Continue to chapter two <span>→</span></button></div>
+    </section>
+
+    <section class="chapter" id="chapter2" aria-labelledby="title2" hidden>
+      <div class="eyebrow"><span>✦</span> CHAPTER TWO <span>✦</span></div>
+      <div class="journal">
+        <div class="journal-top"><span>MY NOTES</span><span>✿</span></div>
+        <h1 id="title2">Something I realized<br><em>along the way.</em></h1>
+        <div class="journal-rule"></div>
+        <p class="journal-copy" id="realization">[Write about the paper you read, what it made you think about, and the realization you want to share. Keep it honest and in your own words.]</p>
+        <div class="journal-sign">a thought worth keeping <span>🌼</span></div>
+      </div>
+      <p class="small-hint">Your realization can be edited in <code>script.js</code>.</p>
+      <div class="actions split">
+        <button class="secondary" data-back="1">← Previous</button>
+        <button class="primary" data-next="3">Continue to the last chapter <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="chapter" id="chapter3" aria-labelledby="title3" hidden>
+      <div class="eyebrow"><span>✦</span> THE LAST CHAPTER <span>✦</span></div>
+      <h1 id="title3">One last <em>thing...</em></h1>
+      <p class="intro">There's something else I've been wanting to tell you.</p>
+
+      <div id="lockPanel" class="lock-panel">
+        <div class="envelope-closed" aria-hidden="true">
+          <div class="envelope-back"></div><div class="envelope-flap"></div>
+          <div class="envelope-front"></div><div class="seal">🌻</div>
+          <div class="letter-peek"></div>
+        </div>
+        <label for="passkey">A little key to open this letter</label>
+        <div class="pass-row">
+          <input id="passkey" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Enter passkey" aria-describedby="passMessage">
+          <button id="unlockButton" class="primary">Unlock</button>
+        </div>
+        <p id="passMessage" class="pass-message" role="status">This last note is just for you.</p>
+      </div>
+
+      <div id="unlockedPanel" class="unlocked-panel" hidden>
+        <div class="envelope-open" aria-hidden="true"><div class="open-flap"></div><div class="open-paper">💌</div><div class="open-base"></div></div>
+        <div class="final-letter">
+          <div class="letter-heading">A letter for you <span>🌻</span></div>
+          <p id="finalLetter">Your final letter will appear here.</p>
+          <div class="letter-signoff">with sincerity, <span>♡</span></div>
+        </div>
+      </div>
+      <div class="actions"><button class="secondary" data-back="2">← Previous</button></div>
+    </section>
+
+    <footer>made with sincerity <span>💙</span> and a little sunshine <span>🌻</span></footer>
+  </main>
+  <script src="/script.js"></script>
+</body>
+</html>
